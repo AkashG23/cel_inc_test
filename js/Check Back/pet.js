@@ -974,6 +974,7 @@ addLayer("pet", {
                 if (getLevelableAmount("pet", layers.pet.levelables.index).gte(tmp.pet.levelables[layers.pet.levelables.index].levelLimit)) {
                     setLevelableTier("pet", layers.pet.levelables.index, getLevelableTier("pet", layers.pet.levelables.index).add(1))
                     setLevelableAmount("pet", layers.pet.levelables.index, new Decimal(0))
+                    if (!hasAchievement("achievements", 404) && layers.pet.levelables.index == 101) completeAchievement("achievements", 404)
                 }
             },
             style() {

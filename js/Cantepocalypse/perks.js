@@ -45,6 +45,8 @@
         player.pr.perkPointsToGet = player.pr.perkPointsToGet.mul(player.oi.linkingPowerEffect[1])
         if (hasUpgrade("fu", 11)) player.pr.perkPointsToGet = player.pr.perkPointsToGet.mul(upgradeEffect("fu", 11))
         player.pr.perkPointsToGet = player.pr.perkPointsToGet.mul(buyableEffect("fu", 37))
+        if (hasAchievement("achievements", 412)) player.pr.perkPointsToGet = player.pr.perkPointsToGet.mul(1.5)
+        if (hasAchievement("achievements", 416)) player.pr.perkPointsToGet = player.pr.perkPointsToGet.mul(1.5)
 
         // POWER MODIFIERS
         player.pr.perkPointsToGet = player.pr.perkPointsToGet.pow(buyableEffect("fu", 82))

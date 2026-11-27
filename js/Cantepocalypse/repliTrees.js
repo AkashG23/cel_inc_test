@@ -103,6 +103,7 @@
         player.rt.repliTreesToGet = player.rt.repliTreesToGet.mul(player.oi.oilEffect)
         player.rt.repliTreesToGet = player.rt.repliTreesToGet.mul(player.oi.linkingPowerEffect[3])
         if (hasUpgrade("ep2", 6) && !inChallenge("fu", 12)) player.rt.repliTreesToGet = player.rt.repliTreesToGet.mul(upgradeEffect("ep2", 6))
+        if (hasAchievement("achievements", 418)) player.rt.repliTreesToGet = player.rt.repliTreesToGet.mul(1.3)
 
         // REPLI-TREE POWER
         player.rt.repliTreesToGet = player.rt.repliTreesToGet.pow(buyableEffect("fu", 85))
@@ -207,6 +208,7 @@
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
+                if (!hasAchievement("achievements", 413)) completeAchievement("achievements", 413)
             },
             style: { width: '275px', height: '150px'},
         },

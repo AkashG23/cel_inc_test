@@ -60,6 +60,8 @@
         let onepersec = new Decimal(1)
 
         player.oi.oilToGet = player.an.anonymity.div(1e25).pow(0.2)
+        if (hasAchievement("achievements", 421)) player.oi.oilToGet = player.oi.oilToGet.mul(1.1)
+        if (hasAchievement("achievements", 422)) player.oi.oilToGet = player.oi.oilToGet.mul(1.1)
         player.oi.oilToGet = player.oi.oilToGet.mul(player.fu.funEffect)
         if (hasUpgrade("fu", 12)) player.oi.oilToGet = player.oi.oilToGet.mul(upgradeEffect("fu", 12))
         if (!inChallenge("fu", 12))  {
@@ -229,6 +231,7 @@
             onClick() {
                 player.oi.oil = player.oi.oil.add(player.oi.oilToGet)
                 player.oi.oilPause = new Decimal(4)
+                if (!hasAchievement("achievements", 419)) completeAchievement("achievements", 419)
             },
             style() {
                 let look = { width: '600px', "min-height": '100px', border: "3px solid rgba(0,0,0,0.5)", borderRadius: '15px' }
@@ -256,6 +259,8 @@
                 player.oi.linkingPower[3] = new Decimal(0)
                 player.oi.linkingPower[4] = new Decimal(0)
                 player.oi.linkingPower[5] = new Decimal(0)
+
+                if (!hasAchievement("achievements", 421)) completeAchievement("achievements", 421)
             },
             style() {
                 let look = { width: '600px', "min-height": '120px', border: "3px solid rgba(0,0,0,0.5)", borderRadius: '15px' }

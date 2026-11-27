@@ -67,6 +67,9 @@
         if (hasUpgrade("cp", 18) && player.cp.cantepocalypseActive) player.cp.cantepocalypseActive = false
 
         multAdd = new Decimal(0.01)
+        if (hasAchievement("achievements", 408)) multAdd = multAdd.add(0.01)
+        if (hasAchievement("achievements", 409)) multAdd = multAdd.add(0.05)
+        if (hasAchievement("achievements", 411)) multAdd = multAdd.add(0.25)
         multAdd = multAdd.add(player.ar.rankPointsEffect)
         multAdd = multAdd.mul(buyableEffect("pr", 11))
         if (hasUpgrade("an", 11)) multAdd = multAdd.mul(1.5)
@@ -83,6 +86,8 @@
             multAdd = multAdd.mul(levelableEffect("pet", 402)[0])
             multAdd = multAdd.mul(player.co.cores.point.effect[2])
         }
+        if (hasAchievement("achievements", 413)) multAdd = multAdd.mul(1.5)
+        if (hasAchievement("achievements", 415)) multAdd = multAdd.mul(2)
 
         // POWERS
         if (inChallenge("fu", 11)) multAdd = multAdd.pow(Decimal.mul(0.2, buyableEffect("fu", 88)))
@@ -195,6 +200,11 @@
 
         //effect
         player.cp.replicantiPointEffect = player.cp.replicantiPoints.plus(1).log10().pow(0.25).div(100).add(1)
+
+        // check for achs
+
+        if (!hasAchievement("achievements", 407) && player.universe == "A1") completeAchievement("achievements", 407)
+        if (!hasAchievement("achievements", 420) && hasUpgrade("cp", 18)) completeAchievement("achievements", 420)
     },
     replicantiPointMultiply() {
         if (player.cp.replicantiPoints.gte(player.cp.replicantiPointCap)) {
@@ -204,7 +214,10 @@
             let random = new Decimal(0)
             random = Math.random()
             if (random < player.pr.perkPointsChance) {
-                if (hasUpgrade("cp", 11)) player.pr.perkPoints = player.pr.perkPoints.add(player.pr.perkPointsToGet)
+                if (hasUpgrade("cp", 12)) {
+                    player.pr.perkPoints = player.pr.perkPoints.add(player.pr.perkPointsToGet)
+                    if (!hasAchievement("achievements", 410)) completeAchievement("achievements", 410)
+                }
             }
             player.cp.replicantiPointsTimer = new Decimal(0)
         }

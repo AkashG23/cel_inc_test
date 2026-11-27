@@ -553,6 +553,7 @@
 
                 player.ev.evolutionsUnlocked[8] = true
                 setLevelableAmount("pet", 1206, new Decimal(1))
+                if (!hasAchievement("achievements", 423)) completeAchievement("achievements", 423)
             }
         },
         9: {

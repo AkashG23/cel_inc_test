@@ -116,6 +116,12 @@
         {
             player.gs.grassSkip = player.gs.grassSkip.add(player.gs.grassSkipToGet)
         }
+
+        // check for achs
+        if (player.gs.grassSkip.gte(1) && !hasAchievement("achievements", 415)) completeAchievement("achievements", 415)
+        if (player.gs.grassSkip.gte(3) && !hasAchievement("achievements", 416)) completeAchievement("achievements", 416)
+        if (player.gs.grassSkip.gte(7) && !hasAchievement("achievements", 417)) completeAchievement("achievements", 417)
+        if (player.gs.grassSkip.gte(11) && !hasAchievement("achievements", 418)) completeAchievement("achievements", 418)
     },
     grassSkipReset()
     {

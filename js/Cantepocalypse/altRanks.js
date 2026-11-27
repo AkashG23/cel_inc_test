@@ -43,6 +43,7 @@
         player.ar.rankPointsToGet = player.ar.rankPointsToGet.mul(player.ar.tetrPointsEffect)
         player.ar.rankPointsToGet = player.ar.rankPointsToGet.mul(player.gs.grassSkippersEffect)
         player.ar.rankPointsToGet = player.ar.rankPointsToGet.mul(buyableEffect("fu", 21))
+        if (hasAchievement("achievements", 410)) player.ar.rankPointsToGet = player.ar.rankPointsToGet.mul(2.5)
         if (inChallenge("fu", 11) || inChallenge("fu", 12)) player.ar.rankPointsToGet = player.ar.rankPointsToGet.pow(Decimal.mul(0.2, buyableEffect("fu", 88)))
 
         player.ar.rankPointsPerSec = new Decimal(0)
@@ -89,6 +90,7 @@
             onClick() {
                 player.ar.rankPoints = player.ar.rankPoints.add(player.ar.rankPointsToGet)
                 player.cp.replicantiPoints = new Decimal(1)
+                if (!hasAchievement("achievements", 408)) completeAchievement("achievements", 408)
             },
             style: {width: "406px", minHeight: "80.7px", borderRadius: "0px 15px 0px 0px", color: "black", border: "3px solid #0c1a36", margin: "-3px"},
         },
@@ -100,6 +102,7 @@
                 player.ar.tierPoints = player.ar.tierPoints.add(player.ar.tierPointsToGet)
                 player.ar.rankPoints = new Decimal(0)
                 player.cp.replicantiPoints = new Decimal(1)
+                if (!hasAchievement("achievements", 409)) completeAchievement("achievements", 409)
             },
             style() {return hasUpgrade("cp", 13) ? {width: "406px", minHeight: "80.7px", borderRadius: "0px", color: "black", border: "3px solid #0c1a36", margin: "-3px"} : {width: "406px", minHeight: "80.7px", borderRadius: "0px 0px 15px 0px", color: "black", border: "3px solid #0c1a36", margin: "-3px"} },
         },
@@ -112,6 +115,7 @@
                 player.ar.tierPoints = new Decimal(0)
                 player.ar.rankPoints = new Decimal(0)
                 player.cp.replicantiPoints = new Decimal(1)
+                if (!hasAchievement("achievements", 411)) completeAchievement("achievements", 411)
             },
             style: {width: "406px", minHeight: "80.7px", borderRadius: "0px 0px 15px 0px", color: "black", border: "3px solid #0c1a36", margin: "-3px"},
         },

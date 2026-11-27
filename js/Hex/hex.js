@@ -54,6 +54,7 @@
         if (hasUpgrade("hve", 13)) player.h.hexPointGain = player.h.hexPointGain.mul(upgradeEffect("hve", 13))
         player.h.hexPointGain = player.h.hexPointGain.mul(player.h.prePowerMult)
         player.h.hexPointGain = player.h.hexPointGain.mul(levelableEffect("pu", 209)[1])
+        if (hasAchievement("achievements", 405)) player.h.hexPointGain = player.h.hexPointGain.mul(2)
 
         // POWER
         if (hasUpgrade("hve", 61)) player.h.hexPointGain = player.h.hexPointGain.pow(1.03)

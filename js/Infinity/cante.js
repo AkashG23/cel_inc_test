@@ -161,6 +161,10 @@
                 player.ca.cantepocalypsePrep = true
             }
         }
+
+        // check for achs
+        if (!hasAchievement("achievements", 406) && player.ca.replicanti.gte(1.79e308)) completeAchievement("achievements", 406)
+        if (!hasAchievement("achievements", 402) && player.ca.canteCores.gte(1)) completeAchievement("achievements", 402)
     },
     gainCanteCore() {
         let leftover = new Decimal(0)
@@ -173,6 +177,7 @@
         player.ca.canteCores = player.ca.canteCores.sub(1)
         player.oi.protoMemories = player.oi.protoMemories.sub(player.ca.rememberanceCoreCost)
         player.ca.rememberanceCores = player.ca.rememberanceCores.add(1)
+        if (!hasAchievement("achievements", 422)) completeAchievement("achievements", 422)
     },
     replicantiMultiply() {
         let random = new Decimal(0)
@@ -262,6 +267,7 @@
                 player.ca.defeatedCante = true
                 player.tab = 'ca'
                 player.subtabs["ca"]['stuff'] = 'Main'
+                if (!hasAchievement("achievements", 424)) completeAchievement("achievements", 424)
             },
             style() {
                 let look = {width: "450px", minHeight: "150px", color: "white", border: "8px solid #626170", borderRadius: "40px"}
@@ -280,6 +286,7 @@
             onClick() {
                 player.ca.canteTrial1 = true
                 player.ca.canteTrialCount += 1
+                if (!hasAchievement("achievements", 403)) completeAchievement("achievements", 403)
             },
             style() {
                 let look = {width: "100px", minHeight: "100px", background: "transparent", border: "none", borderRadius: "50%", padding: "0", boxShadow: "0 0 !important"}

@@ -255,6 +255,7 @@ addLayer("cb", {
             player.cb.xpTimers[i].base = player.cb.xpTimers[i].base.mul(levelableEffect("pet", 205)[0])
             player.cb.xpTimers[i].base = player.cb.xpTimers[i].base.mul(levelableEffect("pet", 301)[1])
             if (hasAchievement("achievements", 208)) player.cb.xpTimers[i].base = player.cb.xpTimers[i].base.mul(1.5)
+            if (hasAchievement("achievements", 402)) player.cb.xpTimers[i].base = player.cb.xpTimers[i].base.mul(1.25)
             player.cb.xpTimers[i].base = player.cb.xpTimers[i].base.mul(player.ev0.coinDustEffect)
             player.cb.xpTimers[i].base = player.cb.xpTimers[i].base.mul(player.cb.XPBoostEffect)
             player.cb.xpTimers[i].base = player.cb.xpTimers[i].base.mul(player.d.boosterEffects[12])
@@ -402,6 +403,8 @@ addLayer("cb", {
             player.cb.boostTimers[2].base = player.cb.boostTimers[2].base.mul(player.cb.level.div(25.5).pow(0.9))
         }
         for (let i in player.cb.boostTimers) {
+            if (hasAchievement("achievements", 404)) player.cb.boostTimers[i].base = player.cb.boostTimers[i].base.mul(1.25)
+            if (hasAchievement("achievements", 423)) player.cb.boostTimers[i].base = player.cb.boostTimers[i].base.mul(1.25)
             player.cb.boostTimers[i].base = player.cb.boostTimers[i].base.mul(levelableEffect("pet", 1203)[1])
             player.cb.boostTimers[i].base = player.cb.boostTimers[i].base.mul(levelableEffect("pet", 107)[0])
             player.cb.boostTimers[i].base = player.cb.boostTimers[i].base.mul(buyableEffect("cb", 13))

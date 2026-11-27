@@ -54,6 +54,8 @@
             player.an.anonymityToGet = player.an.anonymityToGet.mul(levelableEffect("pu", 103)[2])
             player.an.anonymityToGet = player.an.anonymityToGet.mul(buyableEffect("st", 108))
         }
+        if (hasAchievement("achievements", 417)) player.an.anonymityToGet = player.an.anonymityToGet.mul(1.4)
+        if (hasAchievement("achievements", 419)) player.an.anonymityToGet = player.an.anonymityToGet.mul(3.2)
 
         // POWER MODIFIERS
         if (!inChallenge("fu", 12)) player.an.anonymityToGet = player.an.anonymityToGet.pow(levelableEffect("pet", 405)[0])
@@ -82,6 +84,8 @@
                 player.ar.tierPoints = new Decimal(0)
                 player.ar.tetrPoints = new Decimal(0)
                 player.cp.replicantiPoints = new Decimal(1)
+
+                if (!hasAchievement("achievements", 412)) completeAchievement("achievements", 412)
             },
             style() {
                 let look = {width: "400px", minHeight: "100px", border: "3px solid rgba(0,0,0,0.5)", borderRadius: "15px"}

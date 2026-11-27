@@ -78,6 +78,7 @@ addLayer("rg", {
         // REPLI-GRASS REQUIREMENT
         player.rg.repliGrassReq = new Decimal(8)
         player.rg.repliGrassReq = player.rg.repliGrassReq.div(buyableEffect("rg", 12))
+        if (hasAchievement("achievements", 414)) player.rg.repliGrassReq = player.rg.repliGrassReq.div(1.1)
         if (hasUpgrade("fu", 111)) player.rg.repliGrassReq = player.rg.repliGrassReq.div(2)
 
         // REPLI-GRASS GENERATION
@@ -174,6 +175,7 @@ addLayer("rg", {
 
                     setBuyableAmount(this.layer, this.id, getBuyableAmount(this.layer, this.id).add(max))
                 }
+                if (!hasAchievement("achievements", 414)) completeAchievement("achievements", 414)
             },
             style: { width: '275px', height: '150px'},
         },
