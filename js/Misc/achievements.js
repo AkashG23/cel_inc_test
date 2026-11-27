@@ -938,7 +938,7 @@ addLayer("achievements", {
             color: "#43aad9",
             unlocked: true,
             marked: true,
-            complete() {return false},
+            complete() {return player.gs.grassSkip.gte(1)},
         },
         416: {
             name: "Botted Bonuses",
@@ -947,7 +947,7 @@ addLayer("achievements", {
             color: "#43aad9",
             unlocked: true,
             marked: true,
-            complete() {return false},
+            complete() {return player.gs.grassSkip.gte(3)},
         },
         417: {
             name: "Pseudo-Anonymization",
@@ -956,7 +956,7 @@ addLayer("achievements", {
             color: "#43aad9",
             unlocked: true,
             marked: true,
-            complete() {return false},
+            complete() {return player.gs.grassSkip.gte(7)},
         },
         418: {
             name: "Truly Self-Growing",
@@ -965,7 +965,7 @@ addLayer("achievements", {
             color: "#43aad9",
             unlocked: true,
             marked: true,
-            complete() {return false},
+            complete() {return player.gs.grassSkip.gte(11)},
         },
         419: {
             name: "Black Liquid",
@@ -982,7 +982,7 @@ addLayer("achievements", {
             tooltip: "<h3>Outsmarted</h3><hr style='margin-bottom:4px'>Escape Alt-Uni 1.",
             color: "#43aad9",
             unlocked: true,
-            complete() {return false},
+            complete() {return hasUpgrade("ca", 18)},
         },
         421: {
             name: "A Past of Pity",
