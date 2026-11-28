@@ -853,7 +853,7 @@ addLayer("achievements", {
         },
         406: {
             name: "Capped Creatures",
-            image: "resources/achievements/5/5_00.png",
+            image: "resources/achievements/5/5_06.png",
             tooltip: "<h3>Capped Creatures</h3><hr style='margin-bottom:4px'>Cap out your<br>replicanti.<br><br>Reward: x1.75 NIP<br>gain.",
             color: "#43aad9",
             unlocked: true,
@@ -1009,7 +1009,7 @@ addLayer("achievements", {
             color: "#43aad9",
             unlocked: true,
             marked: true,
-            complete() {return getLevelableAmount("pet", 1103).gt(0)},
+            complete() {return getLevelableAmount("pet", 1206).gt(0)},
         },
         424: {
             name: "Dead Decadence",
