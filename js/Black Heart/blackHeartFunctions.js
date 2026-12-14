@@ -722,6 +722,7 @@ function celestialiteReward(gain) {
         gain.liquidClockwork = gain.liquidClockwork.mul(player.discreteDissociation.liquidMult).mul(generalMult).floor()
         player.discreteDissociation.liquidClockwork = player.discreteDissociation.liquidClockwork.add(gain.liquidClockwork)
         bhLog("<span style='color: #eed200'>" + str + "You gained " + formatWhole(gain.liquidClockwork) + " liquid clockwork! (You have " + formatWhole(player.discreteDissociation.liquidClockwork) + ")")
+    }
     if (gain.celestialRadiation) {
         gain.celestialRadiation = gain.celestialRadiation.mul(generalMult).floor()
         if (player.anl.aniciffoDefeated) gain.celestialRadiation = gain.celestialRadiation.mul(2)
